@@ -2,7 +2,7 @@
 **Generated:** 2026-12-22  
 **Branch:** audit-input-completeness  
 **Repository:** blockyz/hermes-phase3-audit-evidence  
-**Starting Commit:** 4254711ea6090c8a8ac3b2e759354050882d7e17
+**Starting Commit:** 73a536bcede57b7db2b69606a33c8e8f3493c077
 
 ---
 
@@ -13,10 +13,10 @@
 | Repository Path | File Type | Size (bytes) | SHA-256 | Source Match |
 |-----------------|-----------|--------------|---------|--------------|
 | `README.md` | Markdown | 2638 | `d386bb74010395da36387fd3a2392cc00fc0c4b2090f4c8fdc04374a00f59046` | NOT_ESTABLISHED |
-| `historical-evidence/test-runs/root-lastfailed.json` | JSON | 1355 | `a876f4b1db8149ad2c3320b1ea445e02e6eb666ae488ee284d102bae4f418989` | NOT_ESTABLISHED |
-| `historical-evidence/test-runs/root-nodeids.json` | JSON | 38793 | `2ad5f23e8a357a814c38399e8ebd09a83586d83185c21c1d854342bc63ecacfe` | NOT_ESTABLISHED |
-| `historical-evidence/test-runs/router-lastfailed.json` | JSON | 45 | `818b46468f0b77d5369e017a0ac8bd83fc166c9a38e91b7b2f010bb09430c27a` | NOT_ESTABLISHED |
-| `historical-evidence/test-runs/router-nodeids.json` | JSON | 39 | `feab048500ebaa44e68b03e944122a47e1c13a8f70315c55b4ae2e8abcefd919` | NOT_ESTABLISHED |
+| `historical-evidence/test-runs/root-lastfailed.json` | JSON | 1340 | `7e0b75a4e7f28c2ff00864ea051d6a9b976bced4503013e1d2eb25f10ecadaae` | NOT_ESTABLISHED |
+| `historical-evidence/test-runs/root-nodeids.json` | JSON | 38425 | `1c8d79fb136d0a1a9632bc6840604d697879912dda88ffdda3891284af067478` | NOT_ESTABLISHED |
+| `historical-evidence/test-runs/router-lastfailed.json` | JSON | 43 | `437420cfaad49a5150901e7cb0ebe9b7b08952b7c8b8198e1175d0d51defb2e2` | NOT_ESTABLISHED |
+| `historical-evidence/test-runs/router-nodeids.json` | JSON | 37 | `c521ce35c61e92b045cdd53f57e35a7fbe029a52fa9f97c6aa816cdb12a5ad83` | NOT_ESTABLISHED |
 | `orchestrator/__init__.py` | Python | 3005 | `6ee49490d9af9d573b432ce0f9b020e7d43d3098050961d716face1c410af923` | NOT_ESTABLISHED |
 | `orchestrator/acceptance.py` | Python | 8048 | `303b379199dfcaadee046917729a986516cb4b94648789d46d58d890e61afd05` | NOT_ESTABLISHED |
 | `orchestrator/accounting.py` | Python | 2924 | `93978bf2497776bbb759cda295db4aff5e9d89c9a906f2af1cd6635627f4f5aa` | NOT_ESTABLISHED |
@@ -48,19 +48,19 @@
 | `phase3-audit/scenario-traceability-matrix-part6.md` | Markdown | 4889 | `8de0c3113bce26b68a65179d6d110de022d763f3b4507930103bf16e854846b5` | NOT_ESTABLISHED |
 | `phase3-audit/scenario-traceability-matrix.md` | Markdown | 178521 | `4501530382be6b036326d256cad62cf5f4797cc1ebe6377f5e67fb7beda22dc1` | NOT_ESTABLISHED |
 | `router/grants.py` | Python | 8794 | `01d672438e484967f038f61fe723f1c34e1cc407fd84737fb345635e8b2ec81a` | NOT_ESTABLISHED |
-| `router/hooks/pre_tool_call_enforce.py` | Python | 15425 | `700d09af48ef1c893354809049e579c3aeb7e86b77e94580c4fc98e018bb6163` | NOT_ESTABLISHED |
+| `router/hooks/pre_tool_call_enforce.py` | Python | 15062 | `6757c9ecd7876fe05aef5306007ac6bd1ecf84fdb7cc82a1c6ee2c03ed612ddc` | NOT_ESTABLISHED |
 | `router/registry.py` | Python | 12714 | `4cfb4677bae2ac5eaa773e4d506248dd13f9572f67a588b5744d3105a5b88275` | NOT_ESTABLISHED |
 | `router/router.py` | Python | 8537 | `a556201ef75e34ddb103b32f8a7d85546800a2212413b70e4040de1051f2b29c` | NOT_ESTABLISHED |
-| `router/scheduler.py` | Python | 30491 | `7969b6e36e6e1bda520b9061591101fc4f9f5b8a1501b8e9b3127d81ed82a030` | NOT_ESTABLISHED |
+| `router/scheduler.py` | Python | 29795 | `bc2bf19adb23c6dd3395d2b3656383ce79a27663e90ac34108acfe61805386ab` | NOT_ESTABLISHED |
 | `router/tests/test_e2e.py` | Python | 12373 | `5e5f301a05cdacdf52be74916c66ee6854659c326007007d1842223379cc2dbc` | NOT_ESTABLISHED |
 | `router/tests/test_grant_concurrency.py` | Python | 9282 | `afe218761023bf2455b7a664121cea26d7a91778d2aa58b3b96e18b84513bbed` | NOT_ESTABLISHED |
 | `router/tests/test_hook_dispatch.py` | Python | 9917 | `757a71badd7db4fe408a69a50967854a69df3abd9981ecb6b424a70edf0b1d88` | NOT_ESTABLISHED |
 | `router/tests/test_hook_subprocess.py` | Python | 17054 | `42dde4eb9fb7d87f1761ab6b05050937c593baca8bfb1eba1f3b0ff6410e90bc` | NOT_ESTABLISHED |
 | `router/tests/test_integration.py` | Python | 12819 | `9a3884e6c4cf08458a91d70d2b2b9d66a77f0d8aee2005d2a25ff8da222f2779` | NOT_ESTABLISHED |
-| `router/tests/test_multiprocess.py` | Python | 2287 | `ff75df3f40bc8a0ac1828ba18e6b5766a07f4de7c9288f26314983e1fb4c1f85` | NOT_ESTABLISHED |
+| `router/tests/test_multiprocess.py` | Python | 2236 | `9a1f8e3a7526c619e968e792ad76fcfce26f9a91a48b46faa455354a38ef1290` | NOT_ESTABLISHED |
 | `router/tests/test_property_based.py` | Python | 6690 | `3ba1ecc82de88144c0acfaa115255c3379089be9d6d0c42f50b225c2e9712039` | NOT_ESTABLISHED |
 | `router/tests/test_router.py` | Python | 16982 | `8f1d6eeb55b551d0289b0e619e32a3b77d4f41d6efe8cafe465476b4481859a5` | NOT_ESTABLISHED |
-| `router/tests/test_scheduler.py` | Python | 6849 | `0cd1c1adb6a60675990507a0fa6d3a7695167df28bd6db374aedd7d30f8c5189` | NOT_ESTABLISHED |
+| `router/tests/test_scheduler.py` | Python | 6751 | `3b6c1b5769997e4b8e626678742b96436c177a301c98ae8fb8246456ccb32899` | NOT_ESTABLISHED |
 | `specifications/00-project-overview.md` | Markdown | 11016 | `e764a27a3744df2d7ea2f36e9b98e2be793ac16419c4149202b47fb9738fbf80` | NOT_ESTABLISHED |
 | `specifications/01-target-architecture.md` | Markdown | 13551 | `dead909d2d813a22ac09b417a2eae37f600d15a793ff811dfaf7685e6e240125` | NOT_ESTABLISHED |
 | `specifications/02-execution-policies-and-ownership.md` | Markdown | 7865 | `1827f1880eb4286a74cddf0f409ddfb3800f4d02c3712cd61924e988787866c9` | NOT_ESTABLISHED |
@@ -78,18 +78,18 @@
 | `specifications/README.md` | Markdown | 6566 | `0320a61a0e5837311da93e7cf13e57da7bb1a5c848c1a36747a8f137bcb4fac7` | NOT_ESTABLISHED |
 | `specifications/SYSTEM-ARCHITECTURE.md` | Markdown | 5822 | `f24e5474d8d0f7a4f4e0e2f1a7e42ab00821d82864fe646e393939e57acf9792` | NOT_ESTABLISHED |
 | `specifications/advanced-router-bible.md` | Markdown | 6855 | `18599f4c47a13655dbc0b66428cfe2aa2026b0edeb94a5945d8eee4a66189d99` | NOT_ESTABLISHED |
-| `supplemental/EXPORT-COMPLETENESS.md` | Markdown | 1925 | `488e20207c4d183357e5846e6bb4c8781fa4fc4f70e59d700bec7a2ddf417177` | NOT_ESTABLISHED |
-| `supplemental/INTEGRATION-BOUNDARY-MAP.md` | Markdown | 1931 | `f05b0b287a57e80d6a1b3d32363a64fac2cfd68516acca4ed3fb6cfd3d3ec858` | NOT_ESTABLISHED |
-| `supplemental/TEST-ENVIRONMENT.md` | Markdown | 1265 | `e64380e0d5c83ce7905325995c4d3d819687fa322ccd17652ba98672e1a5c9d1` | NOT_ESTABLISHED |
-| `supplemental/formal/FORMAL_PROPERTY_MAPPING.md` | Markdown | 8213 | `e9cc8a8188189362042e9c676508679f4bd768f4146544d340f490b73df5e182` | NOT_ESTABLISHED |
-| `supplemental/formal/PHASE3_EXECUTION_SUMMARY.md` | Markdown | 5705 | `f2558746f853ff86880efac5b3d4d493a1273e994a2bde7cb22eb5e725b31b19` | NOT_ESTABLISHED |
+| `supplemental/EXPORT-COMPLETENESS.md` | Markdown | 1572 | `8586db8d4e9ddc68735d84df35e6f7e08ddac37285f6ae93a71ea736436752b1` | NOT_ESTABLISHED |
+| `supplemental/INTEGRATION-BOUNDARY-MAP.md` | Markdown | 1746 | `44c6ef8db7fc21eabffc225b32e93662cd07d7455c7582afb4990869152e9fa2` | NOT_ESTABLISHED |
+| `supplemental/TEST-ENVIRONMENT.md` | Markdown | 2303 | `2f9ae673e213c9d5a8ea968d002865f3753c6f46e06a8f42c81e62c21087476c` | NOT_ESTABLISHED |
+| `supplemental/formal/FORMAL_PROPERTY_MAPPING.md` | Markdown | 7796 | `c345e9ff586ab230318a784a4d156c33eb805fb7734058785413c8bf13104d36` | NOT_ESTABLISHED |
+| `supplemental/formal/PHASE3_EXECUTION_SUMMARY.md` | Markdown | 5859 | `014c7778bb9346a0e172e0f7ec8103a2edffecb9435770bc211bbe82d204f7f0` | NOT_ESTABLISHED |
 | `supplemental/formal/PHASE3_FINAL_REPORT.md` | Markdown | 5470 | `e7484428f036399916be6532c0e215416cb76b2de85fa2f641f87260c6a1cc67` | NOT_ESTABLISHED |
-| `supplemental/formal/baseline_pre_corrections.json` | JSON | 1384 | `8c4cb072a6a95d4d124aa7faaaf8e07d2cfa36beca78f07f01f4db03ac68aef2` | NOT_ESTABLISHED |
+| `supplemental/formal/baseline_pre_corrections.json` | JSON | 1347 | `a2bde250fe35d28f0b012ecae72b8fd3c05afddebf24b1eeed731cc12e85f818` | NOT_ESTABLISHED |
 | `supplemental/formal/candidate_authorization_lifecycle.cfg` | TLC Config | 271 | `6d8202ab8da3a0ec32782cbdbe89f3f5921dcc29fff785e09e92158d1c370654` | NOT_ESTABLISHED |
-| `supplemental/formal/candidate_authorization_lifecycle.tla` | TLA+ | 4216 | `6c1443e9ed56720dd27b3746cfe925ab59194c4af069871a7a5f50677e677fd1` | NOT_ESTABLISHED |
+| `supplemental/formal/candidate_authorization_lifecycle.tla` | TLA+ | 4110 | `3d74bdb5254341343f9cfa77f2401802e1cb973e20b93ec785426df9f77e5add` | NOT_ESTABLISHED |
 | `supplemental/formal/contract_preserving_fallback.cfg` | TLC Config | 411 | `f5235ac3e827daec39d218c46f9a4f7e3d784e9b6505905ac248073020ee45f1` | NOT_ESTABLISHED |
-| `supplemental/formal/contract_preserving_fallback.tla` | TLA+ | 5294 | `c0c3d9ae3f1701ab2ec7c18d935f4c34224a03d17b3c623b58383ae3c98925f7` | NOT_ESTABLISHED |
-| `supplemental/formal/final_run_manifest.json` | JSON | 3968 | `df468027c597c87531f0f6413827a69816d0456747fc99e5aeac410e72fcf69b` | NOT_ESTABLISHED |
+| `supplemental/formal/contract_preserving_fallback.tla` | TLA+ | 5156 | `a3aee15620766baa9e95c7b2d3586b295e02e12d4a2e67bf693971c40a932162` | NOT_ESTABLISHED |
+| `supplemental/formal/final_run_manifest.json` | JSON | 3901 | `e20658e2ecc16ede43f01a09ebfd32c5df73668548e918fda9c4837e84281e61` | NOT_ESTABLISHED |
 | `supplemental/formal/minimal_test.cfg` | TLC Config | 20 | `ea9bc9a520aaabeae3f9c97592849bf442e3249c8910603fd102a9531e07f97f` | NOT_ESTABLISHED |
 | `supplemental/formal/minimal_test.tla` | TLA+ | 148 | `b2afc192b9875fb7fb33bfa58160f5d546afccbd0b0948724154d9b12af5409a` | NOT_ESTABLISHED |
 | `supplemental/formal/minimal_test2.cfg` | TLC Config | 24 | `55301b14dc995056aed75775417252d05e6a81399fc6dbeb279ec6b46d9ac22f` | NOT_ESTABLISHED |
@@ -107,22 +107,22 @@
 | `supplemental/formal/minimal_test8.cfg` | TLC Config | 20 | `ea9bc9a520aaabeae3f9c97592849bf442e3249c8910603fd102a9531e07f97f` | NOT_ESTABLISHED |
 | `supplemental/formal/minimal_test8.tla` | TLA+ | 86 | `98d495caefbb2e70c2765a8791b7cb8a5ec359c424dd7230b1815d6a9e546876` | NOT_ESTABLISHED |
 | `supplemental/formal/resource_reservation_safety.cfg` | TLC Config | 252 | `62f064fd2b5572e07c300b38215e69aa151407d37ca5c28539cea0ea0ac136a7` | NOT_ESTABLISHED |
-| `supplemental/formal/resource_reservation_safety.tla` | TLA+ | 3842 | `17132b97cd65bacea97a48449c7d342cf90c0d7fef11fe69161881ae2e0a3c08` | NOT_ESTABLISHED |
-| `supplemental/formal/results/candidate_authorization_lifecycle.log` | Log | 2397 | `22b3a1b80655446a3ff660e4d5fa5ce5ae470728c9ef653b777ce55f797282b9` | NOT_ESTABLISHED |
-| `supplemental/formal/results/candidate_authorization_lifecycle_output.txt` | Text | 2909 | `4b455f729d139eb22a1aacf80175e2f13b8ef23b38c0fea08462819d8a5387ce` | NOT_ESTABLISHED |
-| `supplemental/formal/results/contract_preserving_fallback.log` | Log | 2385 | `c95357098af8cec6d49667a04d38df9d0ff740bb96f4a415a1338abb14c02b6b` | NOT_ESTABLISHED |
-| `supplemental/formal/results/contract_preserving_fallback_output.txt` | Text | 2888 | `cdb782992283865c7188f90a5934c51b332f7859dc9dd1565599e7662c938e9e` | NOT_ESTABLISHED |
-| `supplemental/formal/results/resource_reservation_safety.log` | Log | 2374 | `ac28663aaed840884c9085a41cc07d819d62dddcc82426e95005da3c11e8725a` | NOT_ESTABLISHED |
-| `supplemental/formal/results/resource_reservation_safety_output.txt` | Text | 2888 | `939cc5b54a0742533e039ff29aed261377893b8bc9bba75fde721d2d6d88acaf` | NOT_ESTABLISHED |
-| `supplemental/formal/results/routing_eligibility.log` | Log | 2353 | `2973047aef4f0b7bede776cf8781a5d563c3c49cad11139713cb87559a1def7b` | NOT_ESTABLISHED |
-| `supplemental/formal/results/routing_eligibility_output.txt` | Text | 2861 | `a6199daecf85fe868bf025e520156e39b3731bc81f5b91ae303046d918975d66` | NOT_ESTABLISHED |
+| `supplemental/formal/resource_reservation_safety.tla` | TLA+ | 3745 | `b41487fe5ad6a778abc5f47cbe2c523c77da576eda9d4ae972c53ae08c6b6a7c` | NOT_ESTABLISHED |
+| `supplemental/formal/results/candidate_authorization_lifecycle.log` | Log | 2372 | `a027a083378d066178ffe8016d3ab80a8cf3f99ac9e63f81751f3e5ed951cff3` | NOT_ESTABLISHED |
+| `supplemental/formal/results/candidate_authorization_lifecycle_output.txt` | Text | 2869 | `2f46cfb3f753b5fd90037215d7f46a444198b3074de43e2558248000542b3132` | NOT_ESTABLISHED |
+| `supplemental/formal/results/contract_preserving_fallback.log` | Log | 2360 | `f9cdf1daa9183166ca872c6469763ffc9c0ddf23f7654d42d465f1a594b095be` | NOT_ESTABLISHED |
+| `supplemental/formal/results/contract_preserving_fallback_output.txt` | Text | 2848 | `e22976e1a8680f834f80d3f4c058dfd1850723923ed9e4e0080600f5ce28fafd` | NOT_ESTABLISHED |
+| `supplemental/formal/results/resource_reservation_safety.log` | Log | 2349 | `7ae06060a4baf8c3b09c6da0f79e7796dd39515728a3ee280c31ef5b480aac07` | NOT_ESTABLISHED |
+| `supplemental/formal/results/resource_reservation_safety_output.txt` | Text | 2848 | `731c442fe8607708938587bda593aa075f7ed1fc73e611f63f6b1dcdd275e97a` | NOT_ESTABLISHED |
+| `supplemental/formal/results/routing_eligibility.log` | Log | 2328 | `034c3271fa3333a0a94d7c171974ae7edf3b84f2660e570132c848db418117dc` | NOT_ESTABLISHED |
+| `supplemental/formal/results/routing_eligibility_output.txt` | Text | 2821 | `a8246cd3913662deb73afbfc66d60fbccefa09aeba60ac2a4b77c4883a8e9703` | NOT_ESTABLISHED |
 | `supplemental/formal/routing_eligibility.cfg` | TLC Config | 407 | `4396620939682b2f7a7e4e6f1425222d459b7fef494df8c664bec164a61b2b0a` | NOT_ESTABLISHED |
-| `supplemental/formal/routing_eligibility.tla` | TLA+ | 3972 | `ff1aaea855735b5bd7b22d3d9ee64786c7508d4c2ebcff7b6d5a9485ddf23936` | NOT_ESTABLISHED |
+| `supplemental/formal/routing_eligibility.tla` | TLA+ | 3865 | `cb49138d6d831dc7e5aa114480a6d9e65c5401a02b1d6f141d423680a0a2d16f` | NOT_ESTABLISHED |
 | `supplemental/formal/routing_eligibility_TTrace_1797832799.bin` | Binary | 20 | `ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83` | NOT_ESTABLISHED |
 | `supplemental/formal/routing_eligibility_TTrace_1797832868.bin` | Binary | 20 | `ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83` | NOT_ESTABLISHED |
 | `supplemental/formal/routing_eligibility_simple.cfg` | TLC Config | 539 | `90bccf2ce70a6c48fb9519c274ccd8b9a9043e32ea0b5f0aaafc7fc27ad3fbbf` | NOT_ESTABLISHED |
 | `supplemental/formal/routing_eligibility_test.cfg` | TLC Config | 521 | `865fbd418f495a62b9f5f6c4babb8e294faffa534206801ba7ff520f8212ce81` | NOT_ESTABLISHED |
-| `supplemental/formal/run_manifest.json` | JSON | 4283 | `197cef801c972b421f1a880f39df697e6d93229e40e120a6790ed81c7d2b434a` | NOT_ESTABLISHED |
+| `supplemental/formal/run_manifest.json` | JSON | 4209 | `202f2c4bcf7a6cba17f44a8d4660a42fac9e0437df88e20f561eb80ecaf87772` | NOT_ESTABLISHED |
 | `supplemental/formal/states/26-12-21-09-29-59.787/routing_eligibility-0.st` | ST | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | NOT_ESTABLISHED |
 | `supplemental/formal/states/26-12-21-09-29-59.787/routing_eligibility.st` | ST | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | NOT_ESTABLISHED |
 | `supplemental/formal/states/26-12-21-09-29-59.787/routing_eligibility_0.fp` | TLC State | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | NOT_ESTABLISHED |
