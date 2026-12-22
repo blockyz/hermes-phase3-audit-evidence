@@ -1,0 +1,11 @@
+{
+  "remediation_workspace": "E:\hermes-test\phase3-regression-remediation-20261223",
+  "base_commit": "fc1b540a6b4469d07957340335a7c32896168ee2",
+  "changed_files": [
+    "router/tests/test_hook_dispatch.py",
+    "orchestrator/tests/test_durable_idempotency.py"
+  ],
+  "tests_collected": 339,
+  "tests_passed": 339,
+  "tests_failed": 0
+}
