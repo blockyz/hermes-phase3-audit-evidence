@@ -257,6 +257,71 @@ class TestDelegateTaskHook:
         assert row[0] == 1, f"Expected tool_invocations_used=1, got {row[0]}"
 
 
+    def test_wrong_run_identity_rejected(self, isolated_db):
+        """Hook should reject Grant with mismatched run/session identity."""
+        # Register RESERVED model
+        conn = sqlite3.connect(isolated_db)
+        register_reserved_model(conn, "model-A", "provider-A")
+        
+        # Create valid grant with different run_id
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        future = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        conn.execute("""INSERT INTO grants VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            ("grant-1", "model-A", "provider-A", "cred-A", "different-run", "user",
+             10, 0, 1000, now, future, "active", "ONE_SHOT,AGENTIC", "coding", 10, 0))
+        conn.commit()
+        conn.close()
+        
+        # Call Hook with mismatched session_id
+        session_id = "session-1"  # Different from grant's run_id
+        
+        tool_input = {
+            "tasks": [
+                {"goal": "test", "option": "model-A", "task_class": "coding"}
+            ]
+        }
+        
+        # consume_grant checks run_id == session_id, raises PermissionError
+        with pytest.raises(PermissionError) as exc_info:
+            _handle_delegate_task(tool_input, sqlite3.connect(isolated_db), session_id)
+        
+        # Grant not found for this run_id
+        assert "wrong run_id" in str(exc_info.value).lower()
+        
+        # Verify grant usage unchanged
+        conn = sqlite3.connect(isolated_db)
+        row = conn.execute(
+            "SELECT tool_invocations_used FROM grants WHERE grant_id=?",
+            ("grant-1",)
+        ).fetchone()
+        conn.close()
+        assert row[0] == 0, "Grant should not be consumed"
+
+    def test_normal_model_no_grant_required(self, isolated_db):
+        """Hook should not require Grant for NORMAL model."""
+        # Register NORMAL model
+        conn = sqlite3.connect(isolated_db)
+        register_normal_model(conn, "model-normal", "provider-normal")
+        
+        adapter = FakeDispatchAdapter()
+        session_id = "session-1"
+        
+        tool_input = {
+            "tasks": [
+                {"goal": "test", "option": "model-normal"}
+            ]
+        }
+        
+        # NORMAL model - Hook should accept without Grant
+        # Note: Hook doesn't call adapter; this tests authorization boundary only
+        try:
+            _handle_delegate_task(tool_input, sqlite3.connect(isolated_db), session_id)
+        except SystemExit:
+            assert False, "NORMAL model should not require Grant"
+        
+        assert adapter.invocation_count == 0
+
+
 class TestAskModelOnceHook:
     """Test ask_model_once Hook enforcement."""
     
@@ -312,66 +377,3 @@ class TestAskModelOnceHook:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
-    def test_wrong_run_identity_rejected(self, isolated_db):
-        """Hook should reject Grant with mismatched run/session identity."""
-        # Register RESERVED model
-        conn = sqlite3.connect(isolated_db)
-        register_reserved_model(conn, "model-A", "provider-A")
-        
-        # Create valid grant with different run_id
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        future = (datetime.now(timezone.utc) + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        conn.execute("""INSERT INTO grants VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            ("grant-1", "model-A", "provider-A", "cred-A", "different-run", "user",
-             10, 0, 1000, now, future, "active", "ONE_SHOT,AGENTIC", "coding", 10, 0))
-        conn.commit()
-        conn.close()
-        
-        # Call Hook with mismatched session_id
-        session_id = "session-1"  # Different from grant's run_id
-        
-        tool_input = {
-            "tasks": [
-                {"goal": "test", "option": "model-A", "task_class": "coding"}
-            ]
-        }
-        
-        # consume_grant checks run_id == session_id
-        with pytest.raises(SystemExit) as exc_info:
-            _handle_delegate_task(tool_input, sqlite3.connect(isolated_db), session_id)
-        
-        # Grant not found for this run_id
-        assert "requires a valid grant" in str(exc_info.value)
-        
-        # Verify grant usage unchanged
-        conn = sqlite3.connect(isolated_db)
-        row = conn.execute(
-            "SELECT tool_invocations_used FROM grants WHERE grant_id=?",
-            ("grant-1",)
-        ).fetchone()
-        conn.close()
-        assert row[0] == 0, "Grant should not be consumed"
-
-    def test_normal_model_no_grant_required(self, isolated_db):
-        """Hook should not require Grant for NORMAL model."""
-        # Register NORMAL model
-        conn = sqlite3.connect(isolated_db)
-        register_normal_model(conn, "model-normal", "provider-normal")
-        
-        adapter = FakeDispatchAdapter()
-        session_id = "session-1"
-        
-        tool_input = {
-            "tasks": [
-                {"goal": "test", "option": "model-normal"}
-            ]
-        }
-        
-        # NORMAL model - Hook should accept without Grant
-        # Note: Hook doesn't call adapter; this tests authorization boundary only
-        try:
-            _handle_delegate_task(tool_input, sqlite3.connect(isolated_db), session_id)
-        except SystemExit:
-            assert False, "NORMAL model should not require Grant"
-        
-        assert adapter.invocation_count == 0
