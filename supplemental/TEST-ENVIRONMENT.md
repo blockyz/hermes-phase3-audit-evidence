@@ -14,13 +14,21 @@
 | Orchestrator tests | 6 | `test_aggregation.py`, `test_durable_idempotency.py`, `test_execution_trace.py`, `test_orchestrator.py`, `test_real_scheduler_integration.py`, `test_reporting.py` |
 | **Total** | **15** | |
 
-## Production Module Inventory
+## Hypothesis Property-Based Tests
 
-| Component | Count |
-|-----------|-------|
-| Router production | 5 (`grants.py`, `registry.py`, `router.py`, `scheduler.py`, `hooks/pre_tool_call_enforce.py`) |
-| Orchestrator production | 12 (`__init__.py`, `acceptance.py`, `accounting.py`, `aggregation.py`, `contracts.py`, `dag.py`, `integration.py`, `lifecycle.py`, `reporting.py`, `results.py`, `states.py`, `trace.py`) |
-| **Total** | **17** |
+**File:** `router/tests/test_property_based.py`
+
+| Function | Decorator Line | max_examples |
+|----------|---------------|-------------:|
+| `test_classify_failure_all_status_codes` | 15 | 50 |
+| `test_classify_failure_all_error_types` | 32 | 50 |
+| `test_fallback_policy_all_categories` | 49 | 50 |
+| `test_reservation_idempotency` | 68 | 20 |
+| `test_capacity_ceiling` | 85 | 20 |
+| `test_selected_model_satisfies_contract` | 102 | 20 |
+| `test_evidence_state_affects_eligibility` | 119 | 20 |
+
+**Total:** 7 `@given`-decorated functions
 
 ## Configuration Files
 
@@ -38,13 +46,6 @@
 | CI reports | NOT_PRESENT_IN_EXPORT |
 | Hermes Desktop E3 evidence | NOT_PRESENT_IN_EXPORT |
 
-## Test Framework Evidence
-
-| Framework | Evidence Source | Status |
-|-----------|-----------------|--------|
-| pytest | `.pytest_cache` metadata | Cache evidence only, not runtime proof |
-| Hypothesis | Test source imports | PRESENT_IN_EXPORT (property-based tests) |
-
 ## pytest Cache Evidence
 
 | File | Purpose |
@@ -52,7 +53,7 @@
 | `.pytest_cache/v/cache/lastfailed` | Historical failure cache |
 | `.pytest_cache/v/cache/nodeids` | Historical test enumeration |
 
-**Note:** pytest cache files are historical discovery/failure cache evidence, not test-run reports.
+**Note:** pytest cache files are historical discovery/failure cache evidence, not test-run reports. Hypothesis source usage does not prove runtime availability.
 
 ---
 
