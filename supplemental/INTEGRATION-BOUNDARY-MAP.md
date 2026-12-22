@@ -6,37 +6,47 @@
 
 ---
 
-## Orchestrator → Hook → Hermes Desktop Boundary
+## Identity Flow Table
 
-### Identity Fields
+| Field | Created In | Forwarded | In Hook JSON | Hook Parses | Consumed | Authenticated | Status |
+|-------|------------|-----------|--------------|-------------|----------|---------------|--------|
+| `task_id` | `orchestrator/contracts.py::TaskContract` (line 217) | Orchestrator→Scheduler (line 221) | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `run_id` | `orchestrator/lifecycle.py` (line 211) | Orchestrator→Scheduler (line 221) | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `invocation_id` | `router/scheduler.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `reservation_id` | `router/grants.py::GrantAuthorization` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `session_id` | Upstream origin NOT_ESTABLISHED | Hook reads (line 64) | VERIFIED (line 61) | VERIFIED (line 64) | Hook→Grant (lines 160, 212) | NOT_ESTABLISHED | VERIFIED (parsing only) |
 
-| Field | Created In | Passed to Hook | In Hook JSON | Hook Parses | Authenticated | Status |
-|-------|------------|----------------|--------------|-------------|---------------|--------|
-| `task_id` | `orchestrator/contracts.py::TaskContract` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| `run_id` | `orchestrator/lifecycle.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| `invocation_id` | `router/scheduler.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| `reservation_id` | `router/grants.py::GrantAuthorization` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| `session_id` | `router/hooks/pre_tool_call_enforce.py` | VERIFIED (Hook→internal) | VERIFIED (stdin) | VERIFIED | NOT_ESTABLISHED | VERIFIED |
+## Source Line References
 
-### Evidence Statuses
+### Hook: `router/hooks/pre_tool_call_enforce.py`
 
-- `VERIFIED`: Actual caller-to-callee data flow inspected and confirmed
-- `CONTRADICTED`: Claim contradicted by inspected source
-- `NOT_ESTABLISHED`: No direct evidence from exported source
-- `NOT_AVAILABLE_IN_EXPORT`: Required source absent from repository
+- JSON stdin fields documented: line 2
+- JSON read: line 61
+- `session_id` extraction: line 64
+- Handler forwarding: lines 77 and 79
+- Grant consumption using `session_id` as `run_id`: lines 160 and 212
+- Shadow `task_id` creation: line 226
+- Shadow `run_id` derivation: line 227
+- Scheduler call: line 271
 
-### Critical Distinctions
+### Orchestrator: `orchestrator/integration.py`
 
-- **Hook-generated Shadow `task_id`** (line 227) is not Orchestrator `TaskContract.task_id`.
-- **Hook-derived `run_id=session_id`** does not prove continuity with Orchestrator `run_id`.
-- **Orchestrator internal identifiers** do not prove delivery to Hook JSON.
-- **Hook parsing `session_id`** from stdin (line 65) is verified; authentication is not established.
+- `execute_task` entry: lines 211–212
+- `task_id = contract.task_id`: line 217
+- Scheduler invocation: line 221
+- Reservation and IntegrationContext creation: lines 232–241
 
-### Hermes Desktop Registration
+## Critical Distinctions
+
+- **Orchestrator `TaskContract.task_id`** (line 217) is not Hook-generated Shadow `task_id` (line 226).
+- **Orchestrator `run_id`** (line 211) is not Hook-derived `run_id=session_id` (line 227).
+- **Hook reads `session_id`** from incoming JSON (line 61); upstream origin is NOT_ESTABLISHED.
+- **Hook parsing `session_id`** (line 64) is verified; authentication is NOT_ESTABLISHED.
+- **Internal invocation/reservation identifiers** do not prove delivery to Hook JSON.
+
+## Hermes Desktop Registration
 
 **Status:** `NOT_AVAILABLE_IN_EXPORT`
-
-The actual Hermes Desktop Hook registration configuration is not present in this export.
 
 ---
 

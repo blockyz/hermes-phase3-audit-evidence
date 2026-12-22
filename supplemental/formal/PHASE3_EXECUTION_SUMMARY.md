@@ -10,49 +10,57 @@
 
 ### 1. routing_eligibility
 
-**Invariant Checked:** `SelectedModelEligible` (active in `.cfg`)
+**Active Invariant:** `SelectedModelEligible`
 
 **Results:**
 - 823 states generated
 - 168 distinct states found
 - Output depth: 9
 - Manifest depth: 0
-- **Result: PASS** ✅
+- **Status: NOT_ESTABLISHED** (source/output hash linkage unresolved)
 
 ### 2. contract_preserving_fallback
 
-**Invariant Checked:** `FallbackPreservesContract` (active in `.cfg`)
+**Active Invariant:** `FallbackPreservesContract`
 
 **Results:**
 - 189 states generated
 - 33 distinct states found
 - Output depth: 9
 - Manifest depth: 0
-- **Result: PASS** ✅
+- **Status: NOT_ESTABLISHED** (source/output hash linkage unresolved)
 
 ### 3. resource_reservation_safety
 
-**Invariant Checked:** `CapacityRespected` (active in `.cfg`)
+**Active Invariant:** `CapacityRespected`
 
 **Results:**
 - 14,633 states generated
 - 4,673 distinct states found
 - Output depth: 9
 - Manifest depth: 0
-- **Result: PASS** ✅
+- **Status: NOT_ESTABLISHED** (source/output hash linkage unresolved)
 
 ### 4. candidate_authorization_lifecycle
 
-**Invariant Checked:** `EligibleCandidatesValid` (active in `.cfg`)
+**Active Invariant:** `EligibleCandidatesValid`
 
 **Results:**
 - 241 states generated
 - 64 distinct states found
 - Output depth: 9
 - Manifest depth: 0
-- **Result: PASS** ✅
+- **Status: NOT_ESTABLISHED** (source/output hash linkage unresolved)
 
 ---
+
+## Source/Output Linkage Status
+
+- Four `.cfg` hashes match their manifest values.
+- Four `.tla` hashes do NOT match their manifest values.
+- Four `*_output.txt` hashes do NOT match their manifest values.
+
+The current evidence does NOT establish that the successful output files correspond to the currently committed `.tla` sources.
 
 ## Depth Discrepancy
 
@@ -60,7 +68,7 @@ Captured TLC output records depth 9 for all four models. Final run manifest reco
 
 ## Additional Invariants
 
-Additional invariants defined in `.tla` files but not enabled in `.cfg` files are classified as `NOT_CHECKED`.
+13 additional invariants defined in `.tla` files but not enabled in `.cfg` files are classified as `NOT_CHECKED`.
 
 ---
 

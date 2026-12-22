@@ -18,15 +18,15 @@
 
 **File:** `router/tests/test_property_based.py`
 
-| Function | Decorator Line | max_examples |
-|----------|---------------|-------------:|
-| `test_classify_failure_all_status_codes` | 15 | 50 |
-| `test_classify_failure_all_error_types` | 32 | 50 |
-| `test_fallback_policy_all_categories` | 49 | 50 |
-| `test_reservation_idempotency` | 68 | 20 |
-| `test_capacity_ceiling` | 85 | 20 |
-| `test_selected_model_satisfies_contract` | 102 | 20 |
-| `test_evidence_state_affects_eligibility` | 119 | 20 |
+| Function | @given Line | @settings Line | Definition Line | max_examples |
+|----------|------------:|---------------:|----------------:|-------------:|
+| `test_classify_failure_all_status_codes` | 31 | 32 | 33 | 50 |
+| `test_classify_failure_all_error_types` | 43 | 44 | 45 | 50 |
+| `test_fallback_policy_all_categories` | 51 | 57 | 58 | 50 |
+| `test_reservation_idempotency` | 66 | 67 | 68 | 20 |
+| `test_capacity_ceiling` | 85 | 86 | 87 | 20 |
+| `test_selected_model_satisfies_contract` | 106 | 107 | 108 | 20 |
+| `test_evidence_state_affects_eligibility` | 128 | 129 | 130 | 20 |
 
 **Total:** 7 `@given`-decorated functions
 

@@ -6,14 +6,44 @@
 
 ---
 
-## Primary TLA+ Models and Invariants
+## All 17 Invariants by Model
 
-| Model | .tla File | .cfg File | Active Invariant | Status |
-|-------|-----------|-----------|------------------|--------|
-| Routing Eligibility | `routing_eligibility.tla` | `routing_eligibility.cfg` | `SelectedModelEligible` | CHECKED_PASS |
-| Contract-Preserving Fallback | `contract_preserving_fallback.tla` | `contract_preserving_fallback.cfg` | `FallbackPreservesContract` | CHECKED_PASS |
-| Resource Reservation Safety | `resource_reservation_safety.tla` | `resource_reservation_safety.cfg` | `CapacityRespected` | CHECKED_PASS |
-| Candidate Authorization Lifecycle | `candidate_authorization_lifecycle.tla` | `candidate_authorization_lifecycle.cfg` | `EligibleCandidatesValid` | CHECKED_PASS |
+### Routing Eligibility
+
+| Invariant | Defined in .tla | Enabled in .cfg | In Manifest | Supported by Output | Status |
+|-----------|-----------------|-----------------|-------------|---------------------|--------|
+| `SelectedModelEligible` | YES | YES | YES | YES (depth 9) | NOT_ESTABLISHED |
+| `NoUnauthorizedSelected` | YES | NO | NO | NO | NOT_CHECKED |
+| `RegistrationNotEligibility` | YES | NO | NO | NO | NOT_CHECKED |
+
+### Contract-Preserving Fallback
+
+| Invariant | Defined in .tla | Enabled in .cfg | In Manifest | Supported by Output | Status |
+|-----------|-----------------|-----------------|-------------|---------------------|--------|
+| `CapabilityImmutable` | YES | NO | NO | NO | NOT_CHECKED |
+| `ModeImmutable` | YES | NO | NO | NO | NOT_CHECKED |
+| `FallbackPreservesContract` | YES | YES | YES | YES (depth 9) | NOT_ESTABLISHED |
+| `NoFallbackWithoutFailure` | YES | NO | NO | NO | NOT_CHECKED |
+| `FallbackChangesModel` | YES | NO | NO | NO | NOT_CHECKED |
+
+### Resource Reservation Safety
+
+| Invariant | Defined in .tla | Enabled in .cfg | In Manifest | Supported by Output | Status |
+|-----------|-----------------|-----------------|-------------|---------------------|--------|
+| `CapacityRespected` | YES | YES | YES | YES (depth 9) | NOT_ESTABLISHED |
+| `IdempotencyKeyUnique` | YES | NO | NO | NO | NOT_CHECKED |
+| `ValidStateTransitions` | YES | NO | NO | NO | NOT_CHECKED |
+| `UnknownOutcomeTracked` | YES | NO | NO | NO | NOT_CHECKED |
+
+### Candidate Authorization Lifecycle
+
+| Invariant | Defined in .tla | Enabled in .cfg | In Manifest | Supported by Output | Status |
+|-----------|-----------------|-----------------|-------------|---------------------|--------|
+| `RegistrationNotEligible` | YES | NO | NO | NO | NOT_CHECKED |
+| `ActivationRequiresAuthorization` | YES | NO | NO | NO | NOT_CHECKED |
+| `RetiredNotEligible` | YES | NO | NO | NO | NOT_CHECKED |
+| `EligibleCandidatesValid` | YES | YES | YES | YES (depth 9) | NOT_ESTABLISHED |
+| `NoInvalidTransitionToAuthorized` | YES | NO | NO | NO | NOT_CHECKED |
 
 ## TLC Evidence
 
@@ -26,15 +56,19 @@
 
 **Depth discrepancy:** Captured output records depth 9. Final run manifest records depth 0.
 
-## Additional Invariants
+## Source/Output Linkage Status
 
-Additional invariants defined in `.tla` files but not enabled in `.cfg` files are classified as `NOT_CHECKED`.
+- Four `.cfg` hashes match their manifest values.
+- Four `.tla` hashes do NOT match their manifest values.
+- Four `*_output.txt` hashes do NOT match their manifest values.
+
+The current evidence does NOT establish that the successful output files correspond to the currently committed `.tla` sources.
 
 ## Evidence Statuses
 
-- `CHECKED_PASS`: Enabled in `.cfg`, identified in run manifest, supported by captured output
+- `NOT_ESTABLISHED`: Successful output exists but source/output hash linkage to current models is unresolved
 - `NOT_CHECKED`: Defined in `.tla` but not enabled in `.cfg`
-- `NOT_ESTABLISHED`: Cannot be verified from available sources
+- `CHECKED_PASS`: Not claimed while source/output linkage is unresolved
 
 ---
 
