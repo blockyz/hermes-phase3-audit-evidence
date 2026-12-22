@@ -1,0 +1,16 @@
+{
+  "router/tests/test_scheduler.py::test": true,
+  "router/tests/test_router.py::test": true,
+  "router/tests/test_multiprocess.py::test": true,
+  "router/tests/test_e2e.py::TestE2EMultiProviderFallback::test_e2e_initial_provider_failure_successful_fallback": true,
+  "router/tests/test_e2e.py::TestE2EMultiProviderFallback::test_e2e_consecutive_provider_failures": true,
+  "router/tests/test_e2e.py::TestE2EGrantEnforcement::test_e2e_missing_grant_blocks_dispatch": true,
+  "router/tests/test_e2e.py::TestE2EGrantEnforcement::test_e2e_exhausted_grant_blocks_dispatch": true,
+  "router/tests/test_hook_dispatch.py::TestDelegateTaskHook::test_valid_grant_allows_dispatch": true,
+  "router/tests/test_hook_dispatch.py::TestAskModelOnceHook::test_valid_grant_allows_ask": true,
+  "router/tests/test_hook_subprocess.py::TestHookSubprocessMalformedInput::test_malformed_json": true,
+  "router/tests/test_hook_subprocess.py::TestHookSubprocessExpiredExhaustedGrant::test_expired_grant": true,
+  "router/tests/test_hook_subprocess.py::TestHookSubprocessExpiredExhaustedGrant::test_exhausted_grant": true,
+  "router/tests/test_hook_subprocess.py::TestAskModelOnceHookSubprocess::test_ask_model_once_valid_task_class": true,
+  "router/tests/test_hook_subprocess.py::TestAskModelOnceHookSubprocess::test_ask_model_once_disallowed_task_class": true
+}

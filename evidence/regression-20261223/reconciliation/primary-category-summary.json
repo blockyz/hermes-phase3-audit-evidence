@@ -1,0 +1,15 @@
+{
+  "junit_testcase_count": 338,
+  "primary_category_counts": {
+    "Component-level E2E": 7,
+    "Concurrency / Multi-process": 7,
+    "Hook Dispatch": 6,
+    "Hook Subprocess": 8,
+    "Integration": 21,
+    "Property-Based": 7,
+    "Router Unit": 34,
+    "Orchestrator Unit": 248
+  },
+  "total": 338,
+  "reconciled": true
+}
