@@ -1,0 +1,7 @@
+test_name,source_file,has_catalog,has_access_policy,has_grant,actual_reason,evidence_status
+test_e2e_provider_a_failure_provider_b_success,router/tests/test_e2e.py,False,False,False,model not found in registry (no catalog/access_policy),NOT_PROVEN
+test_valid_grant_allows_dispatch,router/tests/test_hook_dispatch.py,True,True,True,grant condition,PROVEN
+test_wrong_run_id_rejected,router/tests/test_grant_concurrency.py,False,False,False,model not found in registry (no catalog/access_policy),NOT_PROVEN
+test_expired_grant_blocks_dispatch,router/tests/test_hook_dispatch.py,False,False,True,model not found in registry (no catalog/access_policy),NOT_PROVEN
+test_exhausted_grant_blocks_dispatch,router/tests/test_hook_dispatch.py,False,False,True,model not found in registry (no catalog/access_policy),NOT_PROVEN
+test_missing_grant_blocks_dispatch,router/tests/test_hook_dispatch.py,False,False,False,model not found in registry (no catalog/access_policy),NOT_PROVEN

@@ -1,0 +1,2 @@
+transition,implementation_rejects,direct_test_assertion,evidence_status
+CONSUMED -> RELEASED,True,True,PROVEN
