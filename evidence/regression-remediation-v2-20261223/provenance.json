@@ -1,0 +1,12 @@
+{
+  "remediation_workspace": "E:\hermes-test\phase3-regression-remediation-v2-20261223",
+  "publication_branch_base": "6eeef26199734e0da8d19640a94ca1c216424ea1",
+  "code_source_baseline": "fc1b540a6b4469d07957340335a7c32896168ee2",
+  "changed_files": [
+    "router/hooks/pre_tool_call_enforce.py",
+    "orchestrator/tests/test_durable_idempotency.py"
+  ],
+  "tests_collected": 339,
+  "tests_passed": 339,
+  "tests_failed": 0
+}
