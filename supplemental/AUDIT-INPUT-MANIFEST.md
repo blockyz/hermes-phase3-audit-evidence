@@ -2,11 +2,13 @@
 **Generated:** 2026-12-22  
 **Branch:** audit-input-completeness  
 **Repository:** blockyz/hermes-phase3-audit-evidence  
-**Starting Commit:** 0dc67ddf5ff371cd7949a74d75fa5b1c3f80206d
+**Starting Commit:** 4254711ea6090c8a8ac3b2e759354050882d7e17
 
 ---
 
 ## Files in Current Repository Tree
+
+**Note:** This manifest intentionally excludes its own row and the detached checksum sidecar to avoid self-referential inconsistency. The manifest SHA-256 is stored in `supplemental/AUDIT-INPUT-MANIFEST.sha256`.
 
 | Repository Path | File Type | Size (bytes) | SHA-256 | Source Match |
 |-----------------|-----------|--------------|---------|--------------|
@@ -76,7 +78,6 @@
 | `specifications/README.md` | Markdown | 6566 | `0320a61a0e5837311da93e7cf13e57da7bb1a5c848c1a36747a8f137bcb4fac7` | NOT_ESTABLISHED |
 | `specifications/SYSTEM-ARCHITECTURE.md` | Markdown | 5822 | `f24e5474d8d0f7a4f4e0e2f1a7e42ab00821d82864fe646e393939e57acf9792` | NOT_ESTABLISHED |
 | `specifications/advanced-router-bible.md` | Markdown | 6855 | `18599f4c47a13655dbc0b66428cfe2aa2026b0edeb94a5945d8eee4a66189d99` | NOT_ESTABLISHED |
-| `supplemental/AUDIT-INPUT-MANIFEST.md` | Markdown | 10003 | `393cd7a1c85fc32839a97df7db8a49107cd014a5030c039a1efb5bf937eeed36` | NOT_ESTABLISHED |
 | `supplemental/EXPORT-COMPLETENESS.md` | Markdown | 1925 | `488e20207c4d183357e5846e6bb4c8781fa4fc4f70e59d700bec7a2ddf417177` | NOT_ESTABLISHED |
 | `supplemental/INTEGRATION-BOUNDARY-MAP.md` | Markdown | 1931 | `f05b0b287a57e80d6a1b3d32363a64fac2cfd68516acca4ed3fb6cfd3d3ec858` | NOT_ESTABLISHED |
 | `supplemental/TEST-ENVIRONMENT.md` | Markdown | 1265 | `e64380e0d5c83ce7905325995c4d3d819687fa322ccd17652ba98672e1a5c9d1` | NOT_ESTABLISHED |

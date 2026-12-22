@@ -1,58 +1,35 @@
 # Integration Boundary Map
 
 **Generated:** 2026-12-22  
-**Branch:** audit-input-completeness
+**Branch:** audit-input-completeness  
+**Repository:** blockyz/hermes-phase3-audit-evidence
 
 ---
 
-## Orchestrator → Hook → Hermes Desktop
+## Orchestrator → Hook → Hermes Desktop Boundary
 
-### 1. TaskContract Construction
+### Identity Fields
 
-| Source | Function | Role |
-|--------|----------|------|
-| `orchestrator/contracts.py` | `TaskContract` | Defines task identity and expected behavior |
-| `orchestrator/lifecycle.py` | `TaskLifecycle` | Manages Task state transitions |
+| Field | Created In | Passed to Hook | In Hook JSON | Hook Parses | Authenticated | Status |
+|-------|------------|----------------|--------------|-------------|---------------|--------|
+| `task_id` | `orchestrator/contracts.py::TaskContract` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `run_id` | `orchestrator/lifecycle.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `invocation_id` | `router/scheduler.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `reservation_id` | `router/grants.py::GrantAuthorization` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
+| `session_id` | `router/hooks/pre_tool_call_enforce.py` | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
 
-### 2. Hook Invocation
+### Evidence Statuses
 
-| Source | Function | Role |
-|--------|----------|------|
-| `router/hooks/pre_tool_call_enforce.py` | `pre_tool_call` | Enforces authorization before protected dispatch |
-| `router/grants.py` | `GrantAuthorization` | Validates permission and atomic consumption |
+- `VERIFIED`: Actual caller-to-callee data flow inspected and confirmed
+- `CONTRADICTED`: Claim contradicted by inspected source
+- `NOT_ESTABLISHED`: No direct evidence from exported source
+- `NOT_AVAILABLE_IN_EXPORT`: Required source absent from repository
 
-### 3. Identity Fields
+### Hermes Desktop Registration
 
-| Field | Source | Destination |
-|-------|--------|-------------|
-| `task_id` | `TaskContract` | Hook JSON input |
-| `run_id` | `lifecycle.py` | Hook JSON input |
-| `invocation_id` | `scheduler.py` | Hook JSON input |
-| `reservation_id` | `grants.py` | Hook JSON input |
-| `session_id` | `pre_tool_call_enforce.py` | Hook JSON input |
+**Status:** `NOT_AVAILABLE_IN_EXPORT`
 
-### 4. Hook JSON Input Construction
-
-| Source | Line/Function | Evidence |
-|--------|---------------|----------|
-| `router/hooks/pre_tool_call_enforce.py` | `pre_tool_call` | `DIRECTLY_VERIFIED` |
-| `router/grants.py` | `consume` | `DIRECTLY_VERIFIED` |
-
-### 5. Trust Boundary
-
-| Boundary | Source | Verification |
-|----------|--------|--------------|
-| Orchestrator → Hook | `pre_tool_call_enforce.py` | Source inspection |
-| Hook → Hermes Desktop | `pre_tool_call` | `NOT_AVAILABLE` (Desktop registration not archived) |
-
----
-
-## Missing Boundaries
-
-| Boundary | Status | Reason |
-|----------|--------|--------|
-| Hermes Desktop Hook registration | `NOT_AVAILABLE` | Desktop configuration not archived |
-| Real Provider connectivity | `NOT_VERIFIED` | Fake Adapter tests only |
+The actual Hermes Desktop Hook registration configuration is not present in this export. The boundary from Hook to Desktop runtime cannot be verified from available sources.
 
 ---
 

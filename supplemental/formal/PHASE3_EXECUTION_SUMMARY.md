@@ -25,9 +25,9 @@ java -jar E:/tools/tlaplus/tla2tools.jar -config routing_eligibility.cfg routing
 - AccessPolicies: {"NORMAL", "RESERVED", "DISABLED", "QUARANTINED"}
 
 **Invariants Checked:**
-- SelectedModelEligible
-- NoUnauthorizedSelected
-- RegistrationNotEligibility
+- SelectedModelEligible (active in .cfg)
+
+**Note:** Additional invariants `NoUnauthorizedSelected` and `RegistrationNotEligibility` are defined in the `.tla` file but not enabled in the `.cfg`. They are classified as `NOT_CHECKED`.
 
 **Results:**
 - 823 states generated

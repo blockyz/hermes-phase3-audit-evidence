@@ -4,14 +4,16 @@ This document maps TLA+ formal invariants to architectural rules, implementation
 
 ## TLC Model Checking Execution Summary
 
-All four models executed successfully with TLC version `2026.12.16.022133`.
+**Evidence:** Four captured TLC runs exist. Each primary `.cfg` contains only one active `INVARIANT` directive.
 
-| Model | Command | Invariants | States | Distinct | Depth | Result |
+| Model | Active Invariant | States | Distinct | Depth (output) | Depth (manifest) | Result |
 |---|---|---|---|---|---|---|
-| routing_eligibility | `java -jar tla2tools.jar -config routing_eligibility.cfg routing_eligibility.tla` | SelectedModelEligible, NoUnauthorizedSelected, RegistrationNotEligibility | 823 | 168 | 9 | PASS |
-| contract_preserving_fallback | `java -jar tla2tools.jar -config contract_preserving_fallback.cfg contract_preserving_fallback.tla` | FallbackPreservesContract, NoFallbackWithoutFailure, FallbackChangesModel | 189 | 33 | 9 | PASS |
-| resource_reservation_safety | `java -jar tla2tools.jar -config resource_reservation_safety.cfg resource_reservation_safety.tla` | CapacityRespected, IdempotencyKeyUnique, ValidStateTransitions, UnknownOutcomeTracked | 14633 | 4673 | 9 | PASS |
-| candidate_authorization_lifecycle | `java -jar tla2tools.jar -config candidate_authorization_lifecycle.cfg candidate_authorization_lifecycle.tla` | EligibleCandidatesValid, RegistrationNotEligible, ActivationRequiresAuthorization, RetiredNotEligible | 241 | 64 | 9 | PASS |
+| routing_eligibility | `SelectedModelEligible` | 823 | 168 | 9 | 0 | PASS |
+| contract_preserving_fallback | `FallbackPreservesContract` | 189 | 33 | 9 | 0 | PASS |
+| resource_reservation_safety | `CapacityRespected` | 14,633 | 4,673 | 9 | 0 | PASS |
+| candidate_authorization_lifecycle | `EligibleCandidatesValid` | 241 | 64 | 9 | 0 | PASS |
+
+**Depth discrepancy:** Captured output records depth 9. Final run manifest records depth 0. This is a manifest/output metadata discrepancy.
 
 ## Model A — Routing Eligibility
 

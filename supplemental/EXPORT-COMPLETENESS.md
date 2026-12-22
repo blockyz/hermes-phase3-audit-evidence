@@ -1,75 +1,52 @@
 # Export Completeness
 
 **Generated:** 2026-12-22  
-**Branch:** audit-input-completeness
+**Branch:** audit-input-completeness  
+**Repository:** blockyz/hermes-phase3-audit-evidence
 
 ---
 
-## Local Router Inventory
+## Final Tree Counts
 
-| Category | Count | Status |
-|----------|-------|--------|
-| Production `.py` modules | 4 | ✅ Exported |
-| Hook modules | 1 | ✅ Exported |
-| Test modules | 7 | ✅ Exported |
-| Formal specifications | 16 | ✅ Exported |
-| Data files | 3 | ❌ Omitted (SQLite) |
-| `__pycache__` | Multiple | ❌ Omitted |
+| Category | Count |
+|----------|-------|
+| Total tracked files | 187 |
+| Production Python modules | 17 |
+| Test Python modules | 15 |
+| Markdown documents | 37 |
+| JSON files | 7 |
+| TLA+ models | 12 |
+| TLC Config files | 14 |
+| Formal files (supplemental/formal/) | 116 |
+| Detached checksum sidecar | 1 |
+| `.pyc` files | 0 |
+| `__pycache__` directories | 0 |
 
-## Local Orchestrator Inventory
+## Evidence Categories
 
-| Category | Count | Status |
-|----------|-------|--------|
-| Production `.py` modules | 12 | ✅ Exported |
-| Test modules | 6 | ✅ Exported |
-| `__pycache__` | Multiple | ❌ Omitted |
+| Category | Status |
+|----------|--------|
+| Files present in repository | 187 |
+| Files confirmed from original workspace | NOT_ESTABLISHED |
+| Files with unknown provenance | 187 |
+| Files intentionally excluded | `.pyc`, `__pycache__` (security) |
+| Evidence not present in export | Configuration, CI, E3 |
+| Evidence not established | Workspace origin |
 
-## Configuration Files
+## Formal File Inventory
 
-| File | Status |
-|------|--------|
-| `pyproject.toml` | `NOT_AVAILABLE` (workspace) |
-| `pytest.ini` | `NOT_AVAILABLE` (workspace) |
-| `conftest.py` | `NOT_AVAILABLE` |
+**116 formal files** are individually listed in `supplemental/AUDIT-INPUT-MANIFEST.md`. No directory-level aggregation.
 
-## Historical Evidence
+## Historical Retention
 
-| File | Status |
-|------|--------|
-| `.pytest_cache/v/cache/lastfailed` | ✅ Exported |
-| `.pytest_cache/v/cache/nodeids` | ✅ Exported |
-| `router/.pytest_cache/v/cache/lastfailed` | ✅ Exported |
-| `router/.pytest_cache/v/cache/nodeids` | ✅ Exported |
+- `.pyc` and `__pycache__` are absent from the current branch tree.
+- Historical Git blobs from earlier export commits remain in history.
+- The repository does not establish that the original workspace or shell history is unchanged.
 
-## Files Unavailable
+## Secret Scan Status
 
-| File | Reason |
-|------|--------|
-| Hermes Desktop configuration | Not archived |
-| Real Provider credentials | Security exclusion |
-| `conftest.py` | Workspace inspection |
-
-## Files Intentionally Omitted
-
-| File | Reason |
-|------|--------|
-| `router.db` | SQLite database |
-| `shadow_log.json` | Runtime log (3.1 MB) |
-| `__pycache__/` | Build artifacts |
-| `.env` | Contains API keys |
+**No independent secret scan performed.** This export does not include a real scan tool, scope, or result. No claim of scan success may be made.
 
 ---
 
-## Final Status
-
-**`PARTIALLY COMPLETE — EVIDENCE GAPS REMAIN`**
-
-| Gap | Impact |
-|-----|--------|
-| No `conftest.py` | Reviewer cannot inspect shared fixtures |
-| No Desktop registration | Hook boundary not fully verifiable |
-| No real Provider tests | E3 evidence limited to Fake Adapter |
-
----
-
-**STOP.** This report is evidence inventory only. No implementation.
+**STOP.** This document is evidence inventory only. No implementation.
