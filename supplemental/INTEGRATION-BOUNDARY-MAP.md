@@ -14,7 +14,7 @@
 | `run_id` | `orchestrator/integration.py::execute_task` argument (line 213) | NOT_ESTABLISHED | `integration.py` → Scheduler (line 222) | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | `invocation_id` | `orchestrator/lifecycle.py` storage (line 192), UUID gen (lines 346–347) | `_get_or_create_invocation_id` (line 339) | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
 | `reservation_id` | `router/scheduler.py::create_reservation` (line 374) | Scheduler (line 360) | Orchestrator via `_get_or_create_reservation` (lines 233+) | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_ESTABLISHED |
-| `session_id` | Upstream origin NOT_ESTABLISHED | NOT_ESTABLISHED | NOT_AVAILABLE_IN_EXPORT | Expected JSON field: VERIFIED (docstring line 2); Runtime payload: NOT_ESTABLISHED | VERIFIED (line 62 reads JSON; line 65 extracts) | VERIFIED (lines 78, 80) | VERIFIED (lines 161, 213) | NOT_ESTABLISHED | VERIFIED (parsing only) |
+| `session_id` | Input field documented in Hook docstring (line 2) | NOT_ESTABLISHED | NOT_AVAILABLE_IN_EXPORT | Expected field: VERIFIED (line 2); actual runtime payload: NOT_ESTABLISHED | VERIFIED (lines 62, 65) | Handler forwarding: VERIFIED (lines 78, 80); Grant consumption: VERIFIED (lines 161, 213) | NOT_ESTABLISHED | VERIFIED (parsing/consumption only; authentication not established) |
 
 ## Source Line References
 
